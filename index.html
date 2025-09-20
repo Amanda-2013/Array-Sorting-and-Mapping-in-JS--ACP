@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html>
+<head>
+  <title>Mapped Array Sorter</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    input, button {
+      margin: 5px;
+      padding: 8px;
+    }
+    #product_value {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Mapped Array Sorter</h2>
+
+  <input type="text" id="user_input" placeholder="Enter numbers separated by commas">
+  <button onclick="generateArray()">Generate Mapped Array</button>
+  <button onclick="ascending()">Ascending Order</button>
+  <button onclick="descending()">Descending Order</button>
+
+  <p>Ascending and Descending for mapped numbers:</p>
+  <p id="product_value"></p>
+
+  <script>
+    var numbers = [2, 19, 29, 11, 3];
+    var newarray = [];
+
+    function myFunction(num) {
+      return num * 10;
+    }
+
+    function generateArray() {
+      var input = document.getElementById("user_input").value;
+      numbers = input.split(',').map(Number);
+      newarray = numbers.map(myFunction);
+      document.getElementById("product_value").innerHTML =
+        "The Mapped values are: " + newarray.join(', ');
+    }
+
+    function ascending() {
+      newarray.sort(function(a, b) { return a - b; });
+      document.getElementById("product_value").innerHTML =
+        "The ascending order of mapped values are: " + newarray.join(', ');
+    }
+
+    function descending() {
+      newarray.sort(function(a, b) { return b - a; });
+      document.getElementById("product_value").innerHTML =
+        "The descending order of mapped values are: " + newarray.join(', ');
+    }
+
+    // Initialize with default values
+    newarray = numbers.map(myFunction);
+    document.getElementById("product_value").innerHTML =
+      "The Mapped values are: " + newarray.join(', ');
+  </script>
+
+</body>
+</html>
+</body>
+</html>
